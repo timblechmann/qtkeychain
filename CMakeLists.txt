@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.21)
 
 set(QTKEYCHAIN_VERSION 0.15.99)
 set(QTKEYCHAIN_SOVERSION 1)
@@ -213,6 +213,10 @@ endif()
 ###
 ### CMake config file
 ###
+
+if(NOT PROJECT_IS_TOP_LEVEL)
+  return()
+endif()
 
 configure_package_config_file("${CMAKE_CURRENT_SOURCE_DIR}/QtKeychainConfig.cmake.in"
   "${CMAKE_CURRENT_BINARY_DIR}/Qt${QTKEYCHAIN_VERSION_INFIX}KeychainConfig.cmake"
